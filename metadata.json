@@ -1,0 +1,6 @@
+{
+  "name": "WAYORA — The World, One Journey Away",
+  "description": "A quiet-luxury Indian and international travel booking platform for flights, hotels, holiday packages, trains, and buses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

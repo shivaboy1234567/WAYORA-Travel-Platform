@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated WAYORA traveller profile and saved destination preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the traveller.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full display name of the traveller.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the traveller.",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact mobile number.",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "homeCity": {
+          "type": "string",
+          "description": "Primary departure city.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "savedDestinationIds": {
+          "type": "array",
+          "description": "Bounded list of saved destination IDs (max 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "name", "email", "savedDestinationIds", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A sample flight, hotel, holiday package, train, or bus booking owned by a traveller.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the booking owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "referenceCode": {
+          "type": "string",
+          "description": "Human-readable booking reference code.",
+          "minLength": 6,
+          "maxLength": 20,
+          "pattern": "^WYR-[0-9]{6}$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["flight", "hotel", "holiday", "train", "bus"],
+          "description": "Travel product category."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary itinerary title.",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Secondary itinerary summary.",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "travelDate": {
+          "type": "string",
+          "description": "ISO date of departure or check-in.",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "travelerName": {
+          "type": "string",
+          "description": "Primary passenger or guest full name.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "travelerEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address for itinerary delivery.",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "travelerPhone": {
+          "type": "string",
+          "description": "Contact phone number.",
+          "minLength": 8,
+          "maxLength": 30
+        },
+        "guestsSummary": {
+          "type": "string",
+          "description": "Travellers, rooms, or cabin summary.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "baseAmountInr": {
+          "type": "number",
+          "description": "Base fare in INR before discounts and taxes."
+        },
+        "discountInr": {
+          "type": "number",
+          "description": "Promo discount in INR."
+        },
+        "taxesInr": {
+          "type": "number",
+          "description": "Taxes and fees in INR."
+        },
+        "totalInr": {
+          "type": "number",
+          "description": "Final payable sample amount in INR."
+        },
+        "promoCodeUsed": {
+          "type": "string",
+          "description": "Optional promo code applied.",
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Confirmed", "Cancelled"],
+          "description": "Lifecycle status of the booking."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "userId",
+        "referenceCode",
+        "category",
+        "title",
+        "subtitle",
+        "travelDate",
+        "travelerName",
+        "travelerEmail",
+        "travelerPhone",
+        "guestsSummary",
+        "baseAmountInr",
+        "discountInr",
+        "taxesInr",
+        "totalInr",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription entry for seasonal fare dispatches.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Subscriber email address.",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of subscription."
+        }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and saved destination preferences keyed by Firebase Auth UID."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Traveller bookings scoped strictly to resource.data.userId == request.auth.uid."
+    },
+    "/newsletterSubscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Write-only newsletter signups; private to prevent email harvesting."
+    }
+  }
+}
